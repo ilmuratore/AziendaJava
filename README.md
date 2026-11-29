@@ -1,121 +1,115 @@
-# Employee Management System / Sistema di Gestione Dipendenti
+<div align="center">
 
-<p align="center">
-  <a href="https://spring.io/projects/spring-boot"><img src="https://img.shields.io/badge/Spring%20Boot-3.5.0-brightgreen" alt="Spring Boot"></a>
-<a href="https://maven.apache.org/"><img src="https://img.shields.io/badge/Maven-3.8.5-blue" alt="Maven"></a>
-<a href="https://www.oracle.com/java/"><img src="https://img.shields.io/badge/Java-21-orange" alt="Java"></a>
-<a href="https://mariadb.org/"><img src="https://img.shields.io/badge/MariaDB-10.6-blue" alt="MariaDB"></a>
-<a href="https://www.hibernate.org/"><img src="https://img.shields.io/badge/Hibernate-5.6-red" alt="Hibernate"></a>
-<a href="https://projectlombok.org/"><img src="https://img.shields.io/badge/Lombok-enabled-lightgrey" alt="Lombok"></a>
-<a href="https://openjfx.io/"><img src="https://img.shields.io/badge/JavaFX-21.0.6-teal" alt="JavaFX"></a>
-<a href="https://swagger.io/"><img src="https://img.shields.io/badge/Swagger%20UI-5.22.0-yellow" alt="Swagger UI"></a>
-<a href="./docs"><img src="https://img.shields.io/badge/Javadoc-generated-blueviolet" alt="Javadoc"></a>
-  
-</p>
+![AziendaJava — illustrazione editoriale](assets/portfolio-cover.svg)
 
----
+# AziendaJava
 
-## 📖 Descrizione / Description
+**Backend gestionale aziendale con API REST, identità, ruoli e persistenza relazionale.**
 
-**🇮🇹**  
-Sistema di gestione dipendenti basato su Spring Boot 3.x e Java 21 che consente di creare, modificare e visualizzare record anagrafici dei dipendenti. Ogni dipendente è associato a un account con ruoli/permessi gestiti tramite JWT e Spring Security. Le password sono cifrate in database per garantire la massima sicurezza.
+![Java](https://img.shields.io/badge/Java-21-A45C43)
+![Spring_Boot](https://img.shields.io/badge/Spring_Boot-3.5.0-5B7760)
+![Maven](https://img.shields.io/badge/Maven-Build-6D5C50)
+![Status](https://img.shields.io/badge/Stato-Progetto_dimostrativo-B18C62)
 
-**🇬🇧**  
-Spring Boot 3.x & Java 21-based employee management system enabling creation, updating and viewing of personal data records for employees linked to user accounts with roles and permissions. Passwords are securely encrypted in the database via Spring Security and JWT.
+[**Case study nel portfolio**](https://ilmuratore.github.io/portfolio/projects/azienda-java/) · [**API e controller**](src/main/java/com/example/demo/controllers) · [**Roadmap**](ROADMAP.md) · [**Changelog**](CHANGELOG.md)
 
----
+</div>
 
-## 🚀 Caratteristiche / Features
+## Panoramica
 
-| 🇮🇹 Italiano                                                            | 🇬🇧 English                                                   |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------- |
-| ✅ CRUD completo per entità: dipendenti, ruoli e account                  | ✅ Full CRUD for entities: employees, roles, and accounts     |
-| 🔐 Gestione account, ruoli e permessi con Spring Security + JWT           | 🔐 Account, role & permission management with Spring Security + JWT |
-| 🗄️ Persistenza dati su MariaDB + JPA/Hibernate                             | 🗄️ Persistence using MariaDB + JPA/Hibernate                  |
-| 📦 Struttura modulare con Maven                                           | 📦 Modular Maven project structure                             |
-| 💡 Integrazione di Lombok per ridurre il codice boilerplate                | 💡 Lombok integration to cut boilerplate code                  |
-| ⚙️ Configurazione automatica tramite wizard CLI                            | ⚙️ Automatic setup via CLI wizard                                |
-| 🛠️ Generazione automatica di dati di test                                  | 🛠️ Automatic generation of sample data                          |
-| 🔄 Reset rapido del database                                                | 🔄 Fast database reset                                          |
-| 📄 Documentazione API con Swagger/OpenAPI                                  | 📄 API documentation via Swagger/OpenAPI                        |
+AziendaJava è un progetto dimostrativo per studiare un **backend aziendale basato su Java 21 e Spring Boot**. Il codice include entità JPA, repository, servizi, controller REST, DTO e componenti di sicurezza.
 
----
+Non è un prodotto HR pronto per la produzione. La copertina è un'illustrazione concettuale, **non uno screenshot dell'interfaccia**.
 
-## ⚙️ Tech Stack
+## Funzionalità documentabili
 
-- **Framework Backend**: Spring Boot 3.5 (Web, Security, Data JPA, Validation)  
-- **Database**: MariaDB 10.x (produzione) / H2 (sviluppo)  
-- **ORM**: Hibernate  
-- **Utility**: Lombok, JavaFX  
-- **Gestione progetti**: Maven   
-- **Linguaggio**: Java 21  
+| Area | Componenti presenti nel codice |
+| --- | --- |
+| **Anagrafica** | Persone, account e ruoli |
+| **Organizzazione** | Dipartimenti, posizioni, team e permessi |
+| **Attività** | Progetti, task e relative informazioni |
+| **Autenticazione** | Spring Security, filtro JWT e gestione dell'accesso |
+| **Persistenza** | Entità JPA, repository Spring Data e Hibernate |
+| **API** | Controller REST, DTO e integrazione OpenAPI |
+| **Supporto operativo** | Setup wizard e utilità per generare dati dimostrativi |
+| **Audit** | Entità e componenti per i log di audit |
 
----
+Le funzionalità e i permessi effettivi vanno verificati sugli endpoint: **la presenza di un controller non equivale a un contratto API stabile**.
 
-## 🔧 Prerequisiti / Prerequisites
+## Stack
 
-- Java 21+  
-- Maven 3.6+  
-- MariaDB server in esecuzione (o H2 per sviluppo)  
-- (Facoltativo) Docker, se si preferisce eseguire MariaDB in contenitore  
+- **Runtime:** Java 21
+- **Backend:** Spring Boot 3.5.0, Spring Web, Spring Data JPA e Spring Security
+- **Persistenza:** Hibernate/JPA; configurazione con dialetto MariaDB e driver MySQL nel `pom.xml`
+- **Autenticazione:** JWT
+- **Documentazione:** springdoc OpenAPI
+- **Build:** Maven (wrapper incluso)
+- **Altri moduli:** MapStruct, Lombok e JavaFX come dipendenze; la UI JavaFX non è presentata come interfaccia completa
 
----
+## Struttura
 
-## 📥 Installazione / Installation
+```text
+src/main/java/com/example/demo/
+├── config/               # Sicurezza, setup, eccezioni e validazione
+├── controllers/          # Endpoint HTTP
+├── dto/                  # Oggetti per request/response
+├── entities/             # Modello JPA
+├── repositories/         # Accesso ai dati
+├── services/             # Logica applicativa
+├── MainApp.java          # Sperimentazione JavaFX non completata
+└── SpringBootApp.java    # Bootstrap Spring Boot
+```
 
-1. **Clona il repository**  
-   ```bash
-   git clone https://github.com/ilmuratore/AziendaJava.git
-   cd AziendaJava
-2. **Configura le proprietà**
-    Apri src/main/resources/application.properties e verifica i parametri di connessione a MariaDB:
-    ### Esempio di configurazione per MariaDB
-    spring.datasource.url=jdbc:mariadb://localhost:3306/azienda_db
-    spring.datasource.username=tuo_utente
-    spring.datasource.password=tua_password
-    spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.show-sql=true
-    ### Esempio di configurazione per H2 (sviluppo)
-    spring.datasource.url=jdbc:h2:mem:azienda_db;DB_CLOSE_DELAY=-1
-    spring.datasource.driverClassName=org.h2.Driver
-    spring.datasource.username=sa
-    spring.datasource.password=
-    spring.jpa.hibernate.ddl-auto=create-drop
-3. **Build e avvia l'applicazione**
-    mvn clean install
-    mvn spring-boot:run
-    ### In alternativa, genera il jar e avvialo con:
-    mvn clean package
-    java -jar target/azienda-app.jar
+## Avvio locale
 
+### Prerequisiti
 
-## 🚀 Utilizzo CLI / CLI Commands
-Avviare il jar con le seguenti opzioni (posiziona azienda-app.jar nella root del progetto o sostituisci con il percorso corretto):
-1. **Avviare automaticamente il setup wizard**
-    java -jar azienda-app.jar
-2. **Setup manuale**
-    java -jar azienda-app.jar --setup
-    Permette di inserire manualmente i dati iniziali (es. tipologie di ruoli, utenti amministrativi, ecc.).
-3. **Generare record di esempio**
-    java -jar azienda-app.jar --generate-data 50
-    Crea 50 dipendenti fittizi con ruoli e account, utili per testare l’interfaccia e le API.
-4. **Reset del database**
-    java -jar azienda-app.jar --reset
-    Elimina tutte le tabelle e ricrea lo schema da zero (utile per un nuovo ciclo di sviluppo o test).
-5. **Mostrare aiuto / Help**
-java -jar azienda-app.jar --help
+- JDK 21
+- Database relazionale compatibile con la configurazione JDBC
+- Maven oppure il wrapper `mvnw` / `mvnw.cmd`
 
-## 🔗 Collegamenti Utili / Useful Links (not working)
-📄 Documentazione API (Swagger UI)
-📁 Roadmap versione 3.0
-📦 Esempi Postman Collection (coming soon)
+### Configurazione
 
-## 📜 Licenza / License
-MIT License
-© 2025 Il Muratore (Simone Iengo)
+Il file `src/main/resources/application.properties` richiede variabili d'ambiente, tra cui:
 
-## 👥 Contributori / Contributors
-Simone Iengo – Full Stack Developer, manutentore principale 
+| Variabile | Uso |
+| --- | --- |
+| `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` | Connessione JDBC |
+| `SERVER_PORT` | Porta HTTP |
+| `AES_KEY` | Chiave di configurazione del modulo AES |
+| `JWT_SECRET` | Firma dei token |
+| `JWT_EXPIRATION` | Durata dei token in millisecondi |
 
-## TOKEI STATS
-![image](https://github.com/user-attachments/assets/033ed3fc-ae92-4fc6-b6fe-939145d53f59)
+**Non caricare credenziali o chiavi reali nel repository.** Usa valori locali sicuri e verifica il dialetto/driver con il database scelto.
+
+### Esecuzione
+
+```bash
+git clone https://github.com/ilmuratore/AziendaJava.git
+cd AziendaJava
+./mvnw spring-boot:run
+```
+
+Su Windows usa `mvnw.cmd spring-boot:run`.
+
+Per compilare e lanciare i test:
+
+```bash
+./mvnw test
+./mvnw package
+```
+
+Se l'applicazione parte correttamente, la documentazione interattiva OpenAPI è generalmente raggiungibile a `http://localhost:<SERVER_PORT>/swagger-ui/index.html`; verifica il percorso e le autorizzazioni nella configurazione locale.
+
+## Limiti e verifica
+
+- **JavaFX non è una GUI gestionale completata:** `MainApp.java` contiene codice sperimentale con il bootstrap JavaFX disattivato.
+- Il README precedente elencava versioni di componenti e istruzioni non sempre coerenti con il `pom.xml`; questa versione usa **file e dipendenze effettivamente dichiarati**.
+- Non sono fornite metriche di carico, prove di sicurezza indipendenti o evidenze di un deployment di produzione.
+- Prima di impiegare il progetto con dati reali verifica controlli di accesso, gestione delle password, chiavi e policy di migrazione dello schema.
+
+## Autore e licenza
+
+[Simone Iengo](https://github.com/ilmuratore) · [Portfolio](https://ilmuratore.github.io/portfolio/)
+
+Licenza: [MIT](LICENSE).
